@@ -36,6 +36,15 @@ const PEOPLE: Record<string, string> = {
   kiana: "Kiana Pua",
   ethan: "Ethan Park",
   sofia: "Sofia Villanueva",
+  // Thanksgiving Get-Together guests
+  justin: "Justin",
+  dean: "Dean",
+  andy: "Andy",
+  arthur: "Arthur",
+  linda: "Linda",
+  darryl: "Darryl",
+  timothy: "Timothy",
+  sammy: "Sammy",
 };
 
 /** The accounts participants sign in with: one set per phone, one account per task. */
@@ -525,6 +534,131 @@ export function buildSpec(now: number): PotluckSpec[] {
         },
       ],
     },
+
+    // ---- Thanksgiving Get-Together (closed classic, AI healthiness) ----
+    {
+      key: "p5",
+      code: "THANKS-26AG",
+      host: "arthur",
+      title: "Thanksgiving Get-Together",
+      theme: "Classic Thanksgiving favorites",
+      format: "classic",
+      formatDetail: "",
+      description:
+        "Friendsgiving at A's place. Bring a dish worth fighting over for leftovers. Healthiness is scored automatically from each recipe.",
+      location: "A's House",
+      // Nov 26, 2026 11:00 HST (UTC−10)
+      startsAt: Date.UTC(2026, 10, 26, 21, 0),
+      createdAt: Date.UTC(2026, 10, 12, 20, 0),
+      publishedAt: Date.UTC(2026, 10, 26, 23, 30),
+      status: "closed",
+      maxGuests: 12,
+      scoring: [
+        { id: "c0", ...S.delicious, weight: 50 },
+        { id: "c1", ...S.health, weight: 50 },
+      ],
+      categories: [
+        { id: "k0", name: "Mains", needed: 3 },
+        { id: "k1", name: "Sides", needed: 5 },
+        { id: "k2", name: "Desserts", needed: 3 },
+      ],
+      prizes: ["$10 cash", "$5 cash", "$3 cash"],
+      members: ["arthur", "justin", "dean", "andy", "linda", "darryl", "timothy", "sammy"],
+      cover: ["#8b4513", "#c45c26", "#f2d58a", "#2f5a2e", "#f7f2ea"],
+      dishes: [
+        {
+          name: "Box Brownies", by: "justin", cat: "k2", serves: "16",
+          ingredients: ["Brownie mix", "Eggs", "Vegetable oil", "Water"],
+          steps: "Stir the mix with eggs, oil and water until just combined. Bake at 350°F for 30 minutes, then cool before cutting.",
+          allergens: ["Wheat", "Eggs"], dietary: ["Vegetarian"], prep: 40, cal: 250, health: 14,
+          q: { c0: 3.5 }, votes: 6, likes: 3,
+          art: { kind: "bars", colors: ["#4a2a1a", "#2a1810"] },
+        },
+        {
+          name: "Panda Express Chow Mein (Copycat)", by: "dean", cat: "k0", serves: "10",
+          ingredients: ["Chow mein noodles", "Cabbage", "Celery", "Yellow onion", "Soy sauce", "Oyster sauce", "Vegetable oil", "Garlic"],
+          steps: "Boil the noodles until just tender. Stir-fry cabbage, celery and onion in oil with garlic, then toss in the noodles with soy and oyster sauce.",
+          allergens: ["Wheat", "Soy", "Shellfish"], dietary: ["Dairy-free"], prep: 35, cal: 510, health: 34,
+          q: { c0: 4.0 }, votes: 6, likes: 4,
+          art: { kind: "bowl", colors: ["#c9a26b", "#6fae5b", "#f1ece0"], garnish: "#5aa845" },
+        },
+        {
+          name: "Smoked Brisket", by: "andy", cat: "k0", serves: "12",
+          ingredients: ["Beef brisket", "Kosher salt", "Coarse black pepper", "Garlic powder", "Yellow mustard (optional)"],
+          steps: "Trim the brisket, rub with mustard then salt, pepper and garlic powder. Smoke low and slow until probe-tender, rest an hour, then slice against the grain.",
+          dietary: ["Gluten-free", "Dairy-free", "High-protein"], prep: 720, cal: 450, health: 42,
+          // Clear deliciousness winner.
+          q: { c0: 4.9 }, votes: 7, likes: 7,
+          art: { kind: "plate", colors: ["#6b3a26", "#4a2a1a"], garnish: "#5aa845" },
+        },
+        {
+          name: "Thanksgiving Turkey", by: "arthur", cat: "k0", serves: "14",
+          ingredients: ["Whole turkey", "Butter", "Salt", "Black pepper", "Garlic", "Rosemary", "Thyme", "Onion", "Lemon", "Chicken broth"],
+          steps: "Season under the skin with butter, garlic and herbs. Stuff the cavity with onion and lemon, roast basting with broth until the thigh hits 165°F, then rest before carving.",
+          allergens: ["Milk"], dietary: ["High-protein"], prep: 240, cal: 280, health: 68,
+          q: { c0: 4.1 }, votes: 7, likes: 5,
+          art: { kind: "plate", colors: ["#d9a14a", "#e9d38a"], garnish: "#5aa845" },
+        },
+        {
+          name: "Mashed Potatoes", by: "arthur", cat: "k1", serves: "12",
+          ingredients: ["Russet or Yukon Gold potatoes", "Butter", "Heavy cream or milk", "Salt", "Black pepper", "Garlic"],
+          steps: "Boil peeled potatoes until soft. Mash with warm butter, cream and garlic, then season generously.",
+          allergens: ["Milk"], dietary: ["Vegetarian", "Gluten-free"], prep: 40, cal: 220, health: 38,
+          // Third on deliciousness, behind brisket and custard pie.
+          q: { c0: 4.3 }, votes: 7, likes: 5,
+          art: { kind: "bowl", colors: ["#f7f2ea", "#e9dcc0"], garnish: "#5aa845" },
+        },
+        {
+          name: "Stuffing", by: "linda", cat: "k1", serves: "12",
+          ingredients: ["Dried bread cubes", "Chicken broth", "Butter", "Celery", "Onion", "Sage", "Thyme", "Salt", "Black pepper"],
+          steps: "Sauté celery and onion in butter with sage and thyme. Toss with bread cubes and broth, then bake covered until steamy and browned on top.",
+          allergens: ["Wheat", "Milk"], prep: 60, cal: 240, health: 36,
+          q: { c0: 3.9 }, votes: 6, likes: 3,
+          art: { kind: "bowl", colors: ["#c99a5a", "#8b6513"], garnish: "#5aa845" },
+        },
+        {
+          name: "Candied Yams", by: "linda", cat: "k1", serves: "10",
+          ingredients: ["Sweet potatoes", "Brown sugar", "Butter", "Cinnamon", "Nutmeg", "Vanilla extract", "Mini marshmallows"],
+          steps: "Bake cubed sweet potatoes with brown sugar, butter and spices until glossy. Top with marshmallows and broil until toasted.",
+          allergens: ["Milk"], dietary: ["Vegetarian", "Gluten-free"], prep: 55, cal: 320, health: 24,
+          q: { c0: 3.8 }, votes: 6, likes: 4,
+          art: { kind: "bowl", colors: ["#e07a2f", "#f5d34a"], garnish: "#f7f2ea" },
+        },
+        {
+          name: "White Rice", by: "darryl", cat: "k1", serves: "12",
+          ingredients: ["White rice", "Water"],
+          steps: "Rinse the rice, then cook with water until fluffy. Rest 10 minutes before fluffing with a fork.",
+          dietary: ["Vegan", "Gluten-free", "Dairy-free"], prep: 25, cal: 200, health: 58,
+          q: { c0: 3.3 }, votes: 5, likes: 1,
+          art: { kind: "bowl", colors: ["#f7f2ea", "#efe6cf"] },
+        },
+        {
+          name: "Cranberry Sauce", by: "darryl", cat: "k1", serves: "10",
+          ingredients: ["Fresh cranberries", "Granulated sugar", "Orange juice", "Orange zest (optional)"],
+          steps: "Simmer cranberries with sugar and orange juice until they burst and the sauce thickens. Stir in zest and chill.",
+          dietary: ["Vegan", "Gluten-free", "Dairy-free"], prep: 20, cal: 110, health: 48,
+          q: { c0: 3.6 }, votes: 6, likes: 2,
+          art: { kind: "bowl", colors: ["#c0392b", "#d9344a"], garnish: "#f7f2ea" },
+        },
+        {
+          name: "Pumpkin Pie", by: "timothy", cat: "k2", serves: "8 slices",
+          ingredients: ["Pie crust", "Pumpkin purée", "Sweetened condensed milk", "Eggs", "Cinnamon", "Ground ginger", "Nutmeg", "Salt"],
+          steps: "Whisk pumpkin, condensed milk, eggs and spices. Pour into the crust and bake at 425°F for 15 minutes, then 350°F until set. Cool completely.",
+          allergens: ["Wheat", "Milk", "Eggs"], dietary: ["Vegetarian"], prep: 75, cal: 320, health: 26,
+          q: { c0: 3.7 }, votes: 6, likes: 4,
+          art: { kind: "cake", colors: ["#c45c26", "#e9cf9a", "#f7f2ea"] },
+        },
+        {
+          name: "Japanese-Style Custard Pie", by: "sammy", cat: "k2", serves: "8 slices",
+          ingredients: ["Pie crust", "Whole milk", "Eggs", "Granulated sugar", "Vanilla extract", "Salt", "Nutmeg (optional)"],
+          steps: "Warm the milk, whisk with eggs, sugar and vanilla, then strain into the crust. Bake at 325°F until just set with a soft wobble. Dust with nutmeg.",
+          allergens: ["Wheat", "Milk", "Eggs"], dietary: ["Vegetarian"], prep: 70, cal: 280, health: 28,
+          // Second on deliciousness.
+          q: { c0: 4.6 }, votes: 7, likes: 6,
+          art: { kind: "cake", colors: ["#f5e6c8", "#e9dcc0", "#f7f2ea"] },
+        },
+      ],
+    },
   ];
 }
 
@@ -736,7 +870,7 @@ export const load = internalMutation({
         });
       }
     }
-    return "Evaluation data loaded: 4 potlucks, 32 dishes. Every test account uses the password potluck123.";
+    return "Evaluation data loaded: 5 potlucks, 43 dishes. Every test account uses the password potluck123.";
   },
 });
 

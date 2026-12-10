@@ -43,7 +43,7 @@ describe("evaluation seed", () => {
       }
     }
     const images = await t.run((ctx) => ctx.db.query("images").collect());
-    expect(images).toHaveLength(32 + 4);
+    expect(images).toHaveLength(43 + 5);
     for (const img of images) {
       expect(img.data).toMatch(/^data:image\/png;base64,iVBORw0KGgo/);
       expect(img.data.length).toBeLessThan(MAX_IMAGE_CHARS);
@@ -101,6 +101,30 @@ describe("evaluation seed", () => {
     expect(p3.podium).toEqual([await uidOf("malia"), await uidOf("morgan"), await uidOf("taylor")]);
     expect(p4.podium).toEqual([await uidOf("taylor"), await uidOf("malia"), await uidOf("morgan")]);
     expect(p3.results).toMatchObject({ dishCount: 11, guestCount: 11 });
+  });
+
+  test("thanksgiving: deliciousness ranks brisket, custard pie, then mashed potatoes", async () => {
+    const p = await byCode("THANKS-26AG");
+    expect(p.status).toBe("closed");
+    expect(p.title).toBe("Thanksgiving Get-Together");
+    expect(p.location).toBe("A's House");
+    expect(p.scoring.find((c) => c.name === "Healthiness")?.mode).toBe("ai");
+    expect(p.results).toMatchObject({ dishCount: 11, guestCount: 8 });
+
+    const dishes = await t.run((ctx) =>
+      ctx.db.query("dishes").withIndex("by_potluckId", (q) => q.eq("potluckId", p._id)).collect(),
+    );
+    const deliciousness = p.scoring.find((c) => c.name === "Deliciousness")!;
+    const byTaste = [...dishes].sort(
+      (a, b) =>
+        (b.scoreSums?.[deliciousness.id] ?? 0) / b.ratingCount - (a.scoreSums?.[deliciousness.id] ?? 0) / a.ratingCount,
+    );
+    expect(byTaste.slice(0, 3).map((d) => d.name)).toEqual([
+      "Smoked Brisket",
+      "Japanese-Style Custard Pie",
+      "Mashed Potatoes",
+    ]);
+    expect(dishes.every((d) => Object.keys(d.aiScores ?? {}).length === 1)).toBe(true);
   });
 
   test("task 4: both phones' accounts can see a full recipe bank and equip the frames they earned", async () => {
